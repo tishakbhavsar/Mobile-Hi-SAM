@@ -1,0 +1,90 @@
+ModuleCmd_Load.c(213):ERROR:105: Unable to locate a modulefile for 'anaconda3/2023.03'
+ModuleCmd_Load.c(213):ERROR:105: Unable to locate a modulefile for 'cuda/12.1'
+ModuleCmd_Load.c(213):ERROR:105: Unable to locate a modulefile for 'cudnn/8.9.4-cuda12'
+======================================
+Job started: Sat Nov 29 14:37:53 IST 2025
+Node: khas002
+GPU: Tesla K40m
+======================================
+Starting hierarchical training on GPU...
+/home/hpc/visitor/px151.visitor/miniconda3/envs/mobile_hisam/lib/python3.9/site-packages/timm/models/layers/__init__.py:48: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/home/hpc/visitor/px151.visitor/miniconda3/envs/mobile_hisam/lib/python3.9/site-packages/timm/models/registry.py:4: FutureWarning: Importing from timm.models.registry is deprecated, please import via timm.models
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.models", FutureWarning)
+/scratch/hpc/visitor/px151.visitor/DL/DL_Project/MOBILE-HI-SAM/MobileSAM/mobile_sam/modeling/tiny_vit_sam.py:656: UserWarning: Overwriting tiny_vit_5m_224 in registry with mobile_sam.modeling.tiny_vit_sam.tiny_vit_5m_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  return register_model(fn_wrapper)
+/scratch/hpc/visitor/px151.visitor/DL/DL_Project/MOBILE-HI-SAM/MobileSAM/mobile_sam/modeling/tiny_vit_sam.py:656: UserWarning: Overwriting tiny_vit_11m_224 in registry with mobile_sam.modeling.tiny_vit_sam.tiny_vit_11m_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  return register_model(fn_wrapper)
+/scratch/hpc/visitor/px151.visitor/DL/DL_Project/MOBILE-HI-SAM/MobileSAM/mobile_sam/modeling/tiny_vit_sam.py:656: UserWarning: Overwriting tiny_vit_21m_224 in registry with mobile_sam.modeling.tiny_vit_sam.tiny_vit_21m_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  return register_model(fn_wrapper)
+/scratch/hpc/visitor/px151.visitor/DL/DL_Project/MOBILE-HI-SAM/MobileSAM/mobile_sam/modeling/tiny_vit_sam.py:656: UserWarning: Overwriting tiny_vit_21m_384 in registry with mobile_sam.modeling.tiny_vit_sam.tiny_vit_21m_384. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  return register_model(fn_wrapper)
+/scratch/hpc/visitor/px151.visitor/DL/DL_Project/MOBILE-HI-SAM/MobileSAM/mobile_sam/modeling/tiny_vit_sam.py:656: UserWarning: Overwriting tiny_vit_21m_512 in registry with mobile_sam.modeling.tiny_vit_sam.tiny_vit_21m_512. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  return register_model(fn_wrapper)
+/home/hpc/visitor/px151.visitor/miniconda3/envs/mobile_hisam/lib/python3.9/site-packages/torch/cuda/__init__.py:205: UserWarning: 
+    Found GPU0 Tesla K40m which is of cuda capability 3.5.
+    PyTorch no longer supports this GPU because it is too old.
+    The minimum cuda capability supported by this library is 3.7.
+    
+  warnings.warn(
+Using device: cuda
+GPU: Tesla K40m
+Output directory: hierarchical_training_20251129_143807
+
+Loading dataset...
+[HierText] Loading annotations from: /scratch/hpc/visitor/px151.visitor/DL/DL_Project/hiertext/gt/train.jsonl
+[HierText] Images folder: /scratch/hpc/visitor/px151.visitor/DL/DL_Project/hiertext/train
+[HierText] Found 8281 total annotations
+[HierText] Filtered to 8281 with hierarchy
+[HierText] Using 500 samples
+Dataset size: 500
+Batches per epoch: 125
+
+Loading model...
+[MobileHiSAM] Loading MobileSAM encoder...
+[MobileSAMEncoder] Loading checkpoint from /scratch/hpc/visitor/px151.visitor/DL/DL_Project/MOBILE-HI-SAM/MobileSAM/weights/mobile_sam.pt
+[MobileSAMEncoder] ✓ Checkpoint loaded successfully
+[MobileHiSAM] Building adapter...
+[MobileHiSAM] Building ModalAligner...
+[MobileHiSAM] Loading PromptEncoder...
+[MobileHiSAM] Building MaskDecoder...
+[MobileHiSAM] Adding HierarchicalDecoder...
+Trainable parameters: 6,530,350
+Total parameters: 12,602,102
+
+Using SimplifiedHierarchicalLoss (Dice only)
+
+============================================================
+Starting training from epoch 1
+============================================================
+
+
+============================================================
+Epoch 1/10
+============================================================
+Traceback (most recent call last):
+  File "/scratch/hpc/visitor/px151.visitor/DL/DL_Project/MOBILE-HI-SAM/Mobile_Hi_SAM/train/train_hierarchical.py", line 377, in <module>
+    main()
+  File "/scratch/hpc/visitor/px151.visitor/DL/DL_Project/MOBILE-HI-SAM/Mobile_Hi_SAM/train/train_hierarchical.py", line 310, in main
+    avg_loss, loss_components = train_epoch(
+  File "/scratch/hpc/visitor/px151.visitor/DL/DL_Project/MOBILE-HI-SAM/Mobile_Hi_SAM/train/train_hierarchical.py", line 119, in train_epoch
+    model.train()
+  File "/home/hpc/visitor/px151.visitor/miniconda3/envs/mobile_hisam/lib/python3.9/site-packages/torch/nn/modules/module.py", line 2456, in train
+    module.train(mode)
+  File "/home/hpc/visitor/px151.visitor/miniconda3/envs/mobile_hisam/lib/python3.9/site-packages/torch/nn/modules/module.py", line 2456, in train
+    module.train(mode)
+  File "/home/hpc/visitor/px151.visitor/miniconda3/envs/mobile_hisam/lib/python3.9/site-packages/torch/nn/modules/module.py", line 2456, in train
+    module.train(mode)
+  [Previous line repeated 4 more times]
+  File "/home/hpc/visitor/px151.visitor/miniconda3/envs/mobile_hisam/lib/python3.9/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/scratch/hpc/visitor/px151.visitor/DL/DL_Project/MOBILE-HI-SAM/MobileSAM/mobile_sam/modeling/tiny_vit_sam.py", line 257, in train
+    self.attention_biases[:, self.attention_bias_idxs],
+RuntimeError: CUDA error: no kernel image is available for execution on the device
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+======================================
+Job finished: Sat Nov 29 14:39:00 IST 2025
+======================================

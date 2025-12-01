@@ -1,0 +1,202 @@
+======================================
+Job started: Sat Nov 29 14:53:51 IST 2025
+Node: vsky001
+======================================
+Python: /home/hpc/visitor/px151.visitor/miniconda3/envs/mobile_hisam/bin/python
+CUDA visible devices:
+
+======================================
+GPU Info:
+Sat Nov 29 14:53:51 2025       
++-----------------------------------------------------------------------------+
+| NVIDIA-SMI 525.105.17   Driver Version: 525.105.17   CUDA Version: 12.0     |
+|-------------------------------+----------------------+----------------------+
+| GPU  Name        Persistence-M| Bus-Id        Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp  Perf  Pwr:Usage/Cap|         Memory-Usage | GPU-Util  Compute M. |
+|                               |                      |               MIG M. |
+|===============================+======================+======================|
+|   0  Tesla V100-PCIE...  Off  | 00000000:D8:00.0 Off |                    0 |
+| N/A   27C    P0    24W / 250W |      4MiB / 32768MiB |      0%      Default |
+|                               |                      |                  N/A |
++-------------------------------+----------------------+----------------------+
+                                                                               
++-----------------------------------------------------------------------------+
+| Processes:                                                                  |
+|  GPU   GI   CI        PID   Type   Process name                  GPU Memory |
+|        ID   ID                                                   Usage      |
+|=============================================================================|
+|  No running processes found                                                 |
++-----------------------------------------------------------------------------+
+======================================
+Starting hierarchical training on V100 GPU...
+Using device: cuda
+GPU: Tesla V100-PCIE-32GB
+Output directory: hierarchical_training_20251129_145407
+
+Loading dataset...
+[HierText] Loading annotations from: /scratch/hpc/visitor/px151.visitor/DL/DL_Project/hiertext/gt/train.jsonl
+[HierText] Images folder: /scratch/hpc/visitor/px151.visitor/DL/DL_Project/hiertext/train
+[HierText] Found 8281 total annotations
+[HierText] Filtered to 8281 with hierarchy
+[HierText] Using 500 samples
+Dataset size: 500
+Batches per epoch: 125
+
+Loading model...
+[MobileHiSAM] Loading MobileSAM encoder...
+[MobileSAMEncoder] Loading checkpoint from /scratch/hpc/visitor/px151.visitor/DL/DL_Project/MOBILE-HI-SAM/MobileSAM/weights/mobile_sam.pt
+[MobileSAMEncoder] ✓ Checkpoint loaded successfully
+[MobileHiSAM] Building adapter...
+[MobileHiSAM] Building ModalAligner...
+[MobileHiSAM] Loading PromptEncoder...
+[MobileHiSAM] Building MaskDecoder...
+[MobileHiSAM] Adding HierarchicalDecoder...
+Trainable parameters: 6,530,350
+Total parameters: 12,602,102
+
+Using SimplifiedHierarchicalLoss (Dice only)
+
+============================================================
+Starting training from epoch 1
+============================================================
+
+
+============================================================
+Epoch 1/10
+============================================================
+
+Epoch 1 Summary:
+  Average Loss: 1.741047
+  Paragraph: 0.518015
+  Line: 0.597361
+  Word: 0.625671
+  Learning Rate: 9.757730e-05
+  Saved: hierarchical_training_20251129_145407/hierarchical_epoch1_loss1.7410.pth
+  ✓ New best model saved!
+
+============================================================
+Epoch 2/10
+============================================================
+
+Epoch 2 Summary:
+  Average Loss: 1.364560
+  Paragraph: 0.457334
+  Line: 0.449705
+  Word: 0.457522
+  Learning Rate: 9.054634e-05
+  Saved: hierarchical_training_20251129_145407/hierarchical_epoch2_loss1.3646.pth
+  ✓ New best model saved!
+
+============================================================
+Epoch 3/10
+============================================================
+
+Epoch 3 Summary:
+  Average Loss: 1.300340
+  Paragraph: 0.431453
+  Line: 0.430172
+  Word: 0.438716
+  Learning Rate: 7.959537e-05
+  Saved: hierarchical_training_20251129_145407/hierarchical_epoch3_loss1.3003.pth
+  ✓ New best model saved!
+
+============================================================
+Epoch 4/10
+============================================================
+
+Epoch 4 Summary:
+  Average Loss: 1.267621
+  Paragraph: 0.420255
+  Line: 0.420297
+  Word: 0.427069
+  Learning Rate: 6.579634e-05
+  Saved: hierarchical_training_20251129_145407/hierarchical_epoch4_loss1.2676.pth
+  ✓ New best model saved!
+
+============================================================
+Epoch 5/10
+============================================================
+
+Epoch 5 Summary:
+  Average Loss: 1.243522
+  Paragraph: 0.412507
+  Line: 0.412594
+  Word: 0.418422
+  Learning Rate: 5.050000e-05
+  Saved: hierarchical_training_20251129_145407/hierarchical_epoch5_loss1.2435.pth
+  ✓ New best model saved!
+
+============================================================
+Epoch 6/10
+============================================================
+
+Epoch 6 Summary:
+  Average Loss: 1.216011
+  Paragraph: 0.409301
+  Line: 0.399737
+  Word: 0.406974
+  Learning Rate: 3.520366e-05
+  Saved: hierarchical_training_20251129_145407/hierarchical_epoch6_loss1.2160.pth
+  ✓ New best model saved!
+
+============================================================
+Epoch 7/10
+============================================================
+
+Epoch 7 Summary:
+  Average Loss: 1.193065
+  Paragraph: 0.403992
+  Line: 0.391017
+  Word: 0.398056
+  Learning Rate: 2.140463e-05
+  Saved: hierarchical_training_20251129_145407/hierarchical_epoch7_loss1.1931.pth
+  ✓ New best model saved!
+
+============================================================
+Epoch 8/10
+============================================================
+
+Epoch 8 Summary:
+  Average Loss: 1.178652
+  Paragraph: 0.397935
+  Line: 0.386568
+  Word: 0.394149
+  Learning Rate: 1.045366e-05
+  Saved: hierarchical_training_20251129_145407/hierarchical_epoch8_loss1.1787.pth
+  ✓ New best model saved!
+
+============================================================
+Epoch 9/10
+============================================================
+
+Epoch 9 Summary:
+  Average Loss: 1.160762
+  Paragraph: 0.393504
+  Line: 0.379741
+  Word: 0.387517
+  Learning Rate: 3.422702e-06
+  Saved: hierarchical_training_20251129_145407/hierarchical_epoch9_loss1.1608.pth
+  ✓ New best model saved!
+
+============================================================
+Epoch 10/10
+============================================================
+
+Epoch 10 Summary:
+  Average Loss: 1.153503
+  Paragraph: 0.390999
+  Line: 0.377502
+  Word: 0.385001
+  Learning Rate: 1.000000e-06
+  Saved: hierarchical_training_20251129_145407/hierarchical_epoch10_loss1.1535.pth
+  ✓ New best model saved!
+
+============================================================
+✓ Training complete!
+  Best loss: 1.153503
+  Output: hierarchical_training_20251129_145407
+============================================================
+
+======================================
+Job finished: Sat Nov 29 15:14:47 IST 2025
+======================================
